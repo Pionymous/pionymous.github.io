@@ -1,0 +1,24 @@
+{
+  "last_crack_date": null,
+  "launch_date": "2026-12-11T00:00:00Z",
+  "last_update": "2026-12-11T00:00:00Z",
+  "current_release": "v13.1",
+  "full_breaks": [],
+  "partial_breaks": [],
+  "citations": [],
+  "pending_claims": [],
+  "hash_timestamps": [
+    {
+      "sha256": "PLACEHOLDER — replace with a 64-character hexadecimal SHA-256",
+      "posted_at": "2026-01-01T00:00:00Z",
+      "status": "PLACEHOLDER — example row, not a real post"
+    }
+  ],
+  "downloads": [
+    {
+      "label": "PLACEHOLDER — XD Fleet v13.1 challenge file",
+      "file": "PLACEHOLDER-xd-fleet-v13.1.bin",
+      "sha256": "PLACEHOLDER — replace with the file's 64-character hexadecimal SHA-256"
+    }
+  ]
+}

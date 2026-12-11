@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Public leaderboard for Pionymous, the XD Fleet crypto challenge. Standings load from a single JSON file.">
+  <meta name="theme-color" content="#08090e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Pionymous — XD Fleet public leaderboard</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="spectrum" role="presentation"></div>
+
+  <header class="site-header">
+    <p class="mark" translate="no">《xD</p>
+    <p class="kicker">Pionymous</p>
+    <h1>XD Fleet public leaderboard</h1>
+    <p class="lede">Standings for the XD Fleet crypto challenge. The clock, breaks, citations, hashes, and downloads all come from <code>data/leaderboard.json</code>.</p>
+    <nav class="site-nav" aria-label="Page">
+      <ul>
+        <li><a href="#standings">Clock</a></li>
+        <li><a href="#full-breaks">Full breaks</a></li>
+        <li><a href="#partial-breaks">Partial breaks</a></li>
+        <li><a href="#citations">Citations</a></li>
+        <li><a href="#pending-claims">Pending claims</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#hashes">Hashes</a></li>
+        <li><a href="#downloads">Downloads</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <div id="data-error" class="banner banner-error" role="alert" hidden></div>
+    <div id="data-warnings" class="banner banner-warn" role="status" hidden></div>
+    <p id="loading" role="status">Loading leaderboard data…</p>
+    <noscript>
+      <p class="banner banner-error" role="alert">JavaScript is required to load data/leaderboard.json and to run the crack counter. The rules below are still the rules.</p>
+    </noscript>
+
+    <div id="dynamic-top" hidden>
+      <section id="standings" aria-labelledby="standings-heading">
+        <h2 id="standings-heading">Days, hours, and minutes without a full crack</h2>
+        <div class="counter" id="counter" role="timer" aria-atomic="true" aria-label="Elapsed time without a full crack">
+          <p class="counter-unit">
+            <span class="counter-value" id="count-days">–</span>
+            <span class="counter-label">Days</span>
+          </p>
+          <p class="counter-unit">
+            <span class="counter-value" id="count-hours">–</span>
+            <span class="counter-label">Hours</span>
+          </p>
+          <p class="counter-unit">
+            <span class="counter-value" id="count-minutes">–</span>
+            <span class="counter-label">Minutes</span>
+          </p>
+          <p class="counter-unit counter-unit-seconds">
+            <span class="counter-value" id="count-seconds">–</span>
+            <span class="counter-label">Seconds</span>
+          </p>
+        </div>
+        <p id="counter-live" class="sr-only" aria-live="polite"></p>
+        <p id="counter-origin"></p>
+        <p id="counter-future" class="note" hidden></p>
+        <dl class="meta">
+          <div>
+            <dt>Last update</dt>
+            <dd id="last-update">–</dd>
+          </div>
+          <div>
+            <dt>Current release</dt>
+            <dd id="current-release">–</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="full-breaks" aria-labelledby="full-heading">
+        <h2 id="full-heading">Full breaks</h2>
+        <p>Three slots. A claimed slot pays the amount below in BTC at payout time, and includes a ROYGBIV PDF certificate. An empty slot is unclaimed.</p>
+        <div id="full-slots" class="slot-grid slot-grid-full"></div>
+      </section>
+
+      <section id="partial-breaks" aria-labelledby="partial-heading">
+        <h2 id="partial-heading">Partial breaks</h2>
+        <p>Seven certificates, in arrival order: Red, Orange, Yellow, Green, Blue, Indigo, Violet. An empty slot keeps its colour and is shown faded.</p>
+        <div id="partial-slots" class="slot-grid slot-grid-partial"></div>
+      </section>
+
+      <section id="citations" aria-labelledby="citations-heading">
+        <h2 id="citations-heading">Bug reporter citations</h2>
+        <div id="citation-list"></div>
+      </section>
+    </div>
+
+    <section id="rules" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Rules</h2>
+
+      <h3>Full break</h3>
+      <p>A full break is any one of the following:</p>
+      <ul>
+        <li>Recovering the phrase from a captured game.</li>
+        <li>Getting a forged or replayed move accepted.</li>
+        <li>Opening the challenge save without the phrase.</li>
+      </ul>
+      <p>The second and third full breaks need a different method, or a working bypass of a published fix. There is no time limit on that bypass. A plain copy of a method that has already been reported does not count.</p>
+
+      <h3>Partial break</h3>
+      <p>A partial break is a new finding of medium severity or higher. Merely blocking a pairing does not count.</p>
+
+      <h3>Who is first</h3>
+      <p>First is decided by publicly posting the SHA-256 hash of your write-up before submitting the write-up.</p>
+
+      <h3>Payout</h3>
+      <p>Payout is in BTC, or in USDC on request, worth the stated USD amount at payout time. Winners handle their own taxes.</p>
+
+      <h3>Out of scope</h3>
+      <ul>
+        <li>Attacks on the local machine.</li>
+        <li>Clients lying about hits.</li>
+        <li>Weak phrases.</li>
+      </ul>
+      <p>Challenge files use a strong random phrase.</p>
+
+      <h3>Submission drop box</h3>
+      <p>Send a write-up through this Dropbox file request: <a href="https://www.dropbox.com/request/p8k44rf6eqfu6odjkzms" rel="noopener noreferrer" target="_blank">https://www.dropbox.com/request/p8k44rf6eqfu6odjkzms</a>.</p>
+      <p>Dropbox asks uploaders for a name and an email. A throwaway email or an alias is fine.</p>
+
+      <h3>Where hashes are posted</h3>
+      <p>Hashes are posted on this leaderboard, in <a href="#pending-claims">Pending claims</a>. When a finding is received, its SHA-256 is posted there within 48 hours. The public git history of this site is the timestamp that shows who found what first. A finder may also post their own hash anywhere public for extra proof.</p>
+
+      <h3>Disclosure window</h3>
+      <p>The disclosure window is 90 days from receipt, the industry standard set by Google Project Zero. If a fix ships sooner, the finding is disclosed as soon as the fix is released.</p>
+
+      <h3>Challenge duration</h3>
+      <p>The leaderboard runs until all 3 full-break spots are filled. Six months after launch, the owner checks in and decides whether to extend or close, so the board does not look abandoned. While the board stays open, later check-ins stay six months apart, still counted from the launch date.</p>
+      <p>Next check-in: <time id="next-check-in">shown when the leaderboard file loads</time>.</p>
+      <p class="note">This board publishes marks and handles only. Do not put a legal name in the data file.</p>
+    </section>
+
+    <div id="dynamic-bottom" hidden>
+      <section id="pending-claims" aria-labelledby="pending-heading">
+        <h2 id="pending-heading">Pending claims</h2>
+        <p>A received finding is listed here by the SHA-256 of its write-up, within 48 hours of receipt. The commit that adds the hash is the public timestamp.</p>
+        <div id="pending-list"></div>
+      </section>
+
+      <section id="hashes" aria-labelledby="hashes-heading">
+        <h2 id="hashes-heading">Hash timestamps</h2>
+        <p>Each row is a SHA-256 posted for a write-up, with the time it was posted and a status.</p>
+        <div class="table-scroll">
+          <table id="hash-table" role="table">
+            <caption>Posted write-up hashes</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">SHA-256</th>
+                <th role="columnheader" scope="col">Posted at</th>
+                <th role="columnheader" scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="downloads" aria-labelledby="downloads-heading">
+        <h2 id="downloads-heading">Downloads</h2>
+        <p>Challenge files published with this leaderboard. Check the SHA-256 before you use a file.</p>
+        <div class="table-scroll">
+          <table id="download-table" role="table">
+            <caption>Challenge downloads</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Label</th>
+                <th role="columnheader" scope="col">File</th>
+                <th role="columnheader" scope="col">SHA-256</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="spectrum" role="presentation"></div>
+    <div class="wrap">
+      <p translate="no">Pre-release audits: π《xD</p>
+      <p class="mark" translate="no">《xD</p>
+      <p class="fine">Pionymous · XD Fleet. Live figures are loaded from <code>data/leaderboard.json</code>.</p>
+    </div>
+  </footer>
+
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>
