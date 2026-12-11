@@ -6,7 +6,7 @@ Dates are ISO-8601 strings. The page displays them in UTC. `last_crack_date` may
 
 Do not put a legal name in any field. Use a public mark or handle. Do not invent winners. The arrays below are empty until a real result is published. Example objects in this document use the word `PLACEHOLDER` and are not results.
 
-`launch_date` in the shipped file is `2026-12-11T00:00:00Z`, the day the board went live. `last_update` matches that edit. `current_release` is `v13.1` for XD Fleet. The hash and download rows are still examples: replace them before treating them as real.
+`launch_date` in the shipped file is `2026-12-11T00:00:00Z`, the day the board went live. `current_release` is `v13.1` for XD Fleet. `hash_timestamps` ships as `[]` until a write-up hash is posted. `downloads` lists the v13.1 challenge save and the public source release. Example objects later in this document still use `PLACEHOLDER` and are not the live rows.
 
 ## Top-level fields
 

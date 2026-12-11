@@ -1,24 +1,23 @@
 {
   "last_crack_date": null,
   "launch_date": "2026-12-11T00:00:00Z",
-  "last_update": "2026-12-11T00:00:00Z",
+  "last_update": "2026-12-11T17:13:13Z",
   "current_release": "v13.1",
   "full_breaks": [],
   "partial_breaks": [],
   "citations": [],
   "pending_claims": [],
-  "hash_timestamps": [
-    {
-      "sha256": "PLACEHOLDER — replace with a 64-character hexadecimal SHA-256",
-      "posted_at": "2026-01-01T00:00:00Z",
-      "status": "PLACEHOLDER — example row, not a real post"
-    }
-  ],
+  "hash_timestamps": [],
   "downloads": [
     {
-      "label": "PLACEHOLDER — XD Fleet v13.1 challenge file",
-      "file": "PLACEHOLDER-xd-fleet-v13.1.bin",
-      "sha256": "PLACEHOLDER — replace with the file's 64-character hexadecimal SHA-256"
+      "label": "XD Fleet v13.1 challenge save (locked with a strong random phrase)",
+      "file": "downloads/xd-fleet-v13.1-challenge.json",
+      "sha256": "cbca0cde19d2624b6be18910c571d1f5e71e4c88ca8210f839982d33a5521173"
+    },
+    {
+      "label": "XD Fleet v13.1 game, public source release",
+      "file": "downloads/XD-Fleet-v13.1-public.zip",
+      "sha256": "422d92222b40701ed73ca5723c80ebdba64937fa235b31dbfe5bbe453a443123"
     }
   ]
 }

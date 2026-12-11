@@ -16,7 +16,7 @@ The owner signs the page as 《xD. The footer credit is: Pre-release audits: π�
 6. Replace the `PLACEHOLDER` hash and download rows before you treat them as real. A row whose text contains `PLACEHOLDER` is an example.
 7. Commit and push, or upload the folder again. Nothing needs compiling.
 
-`launch_date` is `2026-12-11T00:00:00Z`. The sample hash and download rows in the shipped file are still placeholders.
+`launch_date` is `2026-12-11T00:00:00Z`. The shipped download rows are the v13.1 challenge save and the public source release. `hash_timestamps` is empty until a write-up hash is posted.
 
 ## Preview locally
 

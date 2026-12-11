@@ -55,9 +55,35 @@ test("shipped file is valid and has no warnings", function () {
   assert.deepStrictEqual(result.data.partial_breaks, []);
   assert.deepStrictEqual(result.data.citations, []);
   assert.deepStrictEqual(result.data.pending_claims, []);
-  assert.strictEqual(result.data.hash_timestamps.length, 1);
-  assert.ok(/PLACEHOLDER/.test(result.data.hash_timestamps[0].status));
-  assert.ok(/PLACEHOLDER/.test(result.data.downloads[0].label));
+  assert.deepStrictEqual(result.data.hash_timestamps, []);
+  assert.strictEqual(result.data.downloads.length, 2);
+  assert.strictEqual(
+    result.data.downloads[0].label,
+    "XD Fleet v13.1 challenge save (locked with a strong random phrase)"
+  );
+  assert.strictEqual(result.data.downloads[0].file, "downloads/xd-fleet-v13.1-challenge.json");
+  assert.strictEqual(
+    result.data.downloads[0].sha256,
+    "cbca0cde19d2624b6be18910c571d1f5e71e4c88ca8210f839982d33a5521173"
+  );
+  assert.strictEqual(
+    board.safeHref(result.data.downloads[0].file, "https://pionymous.github.io/"),
+    "downloads/xd-fleet-v13.1-challenge.json"
+  );
+  assert.strictEqual(
+    result.data.downloads[1].label,
+    "XD Fleet v13.1 game, public source release"
+  );
+  assert.strictEqual(result.data.downloads[1].file, "downloads/XD-Fleet-v13.1-public.zip");
+  assert.strictEqual(
+    result.data.downloads[1].sha256,
+    "422d92222b40701ed73ca5723c80ebdba64937fa235b31dbfe5bbe453a443123"
+  );
+  assert.strictEqual(
+    board.safeHref(result.data.downloads[1].file, "https://pionymous.github.io/"),
+    "downloads/XD-Fleet-v13.1-public.zip"
+  );
+  assert.ok(!/PLACEHOLDER/i.test(JSON.stringify(shipped)));
 });
 
 test("null last_crack_date counts from launch_date", function () {
@@ -180,8 +206,16 @@ test("a short hash warns and stays", function () {
 
 test("placeholder hashes do not warn", function () {
   const data = validBase();
-  data.hash_timestamps = shipped.hash_timestamps;
-  data.downloads = shipped.downloads;
+  data.hash_timestamps = [{
+    sha256: "PLACEHOLDER — replace with a 64-character hexadecimal SHA-256",
+    posted_at: "2026-01-01T00:00:00Z",
+    status: "PLACEHOLDER — example row, not a real post"
+  }];
+  data.downloads = [{
+    label: "PLACEHOLDER — example download",
+    file: "PLACEHOLDER-example.bin",
+    sha256: "PLACEHOLDER — replace with the file's 64-character hexadecimal SHA-256"
+  }];
   const result = board.validate(data);
   assert.strictEqual(result.ok, true);
   assert.deepStrictEqual(result.warnings, []);
